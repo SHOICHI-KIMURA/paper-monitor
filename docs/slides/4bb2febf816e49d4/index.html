@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Nz47NC4UxkkoQMMJxFyzViRo0jbKSfu0RHmZVqVoHnY='; style-src 'unsafe-inline'; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aNBiEEVUstB+CJSNX4Z0eHf2gXoTVnLfhktYba/hK0U='; style-src 'unsafe-inline'; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>閲覧用スライド</title>
 <style>
 :root{--ink:#10283b;--brand:#0759aa;--sea:#5ce1e6;--gray:#516879;--paper:#f2f6f8;--w:100vw;--line:#d4dfe5;--foot:calc(60px + env(safe-area-inset-bottom,0px));font-family:"Helvetica Neue",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;line-break:strict}
@@ -53,9 +53,6 @@ input{height:52px;border:none;background:transparent;flex:1;width:0;min-width:0;
 #count{font-variant-numeric:tabular-nums;font-size:14px;text-align:center;white-space:nowrap;min-width:60px;font-weight:600}
 #next,#back{font:32px/1 Arial;padding:0;width:44px;height:46px}
 #lock{color:#124e74}
-#switch{color:#00686b;background:#def6f5}
-#switch:hover{background:#c3efed}
-#switch[disabled]{background:#eee;color:#505050;opacity:1}
 #text.active{background:#e1f1fa;color:#0759aa}
 #menu{position:fixed;inset:0;background:#eff3f6;overflow-y:auto;z-index:4;overscroll-behavior:contain}
 #bar{position:sticky;top:0;background:#eff3f6;display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:auto;padding:13px 21px}
@@ -65,13 +62,7 @@ input{height:52px;border:none;background:transparent;flex:1;width:0;min-width:0;
 #thumbs button[aria-current=true] img{outline:3px solid var(--brand)}
 #thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:white;margin-bottom:8px}
 #thumbs span{display:block;line-height:1.45;font-size:14px}
-#menu.readings #bar{max-width:990px;z-index:1}
-#menu.readings #thumbs{max-width:990px;display:block}
-#thumbs .pair{display:grid;grid-template-columns:30px minmax(0,1fr) 90px 120px;gap:9px;padding:14px 12px;align-items:center;border-bottom:1px solid #ccdae1}
-#thumbs .pair b{font-size:15px;color:#007577;font-variant-numeric:tabular-nums}
-#thumbs .pair h3{margin:0;font-size:18px;line-height:1.5}
-#thumbs .pair button{background:white;text-align:center;padding:9px;color:var(--brand);align-self:center;font-size:14px}
-#thumbs .pair button:hover,#thumbs .pair button[aria-current=true]{color:white;background:#0759aa}
+#thumbs small{color:#00686b;font-size:12px;padding-right:7px}
 #exit{position:fixed;right:14px;top:10px;opacity:0;background:#10283bc9;color:white;z-index:3;display:none}
 .focus #exit{display:flex}
 .focus #exit.visible,.focus #exit:focus-visible,.focus #exit:hover{opacity:1}
@@ -86,13 +77,7 @@ input{height:52px;border:none;background:transparent;flex:1;width:0;min-width:0;
  #rail{gap:0;padding-inline:4px;display:flex;justify-content:space-between}
  #rail button{font-size:12px;padding-inline:4px}
  #rail #back,#rail #next{font-size:26px;padding:0;width:26px}
- #lock .opt,#full .opt,#text .opt,#switch .opt{display:none}
- #menu.readings #bar{padding:10px 15px}
- #menu.readings #thumbs{padding:0 14px 32px}
- #thumbs .pair{grid-template-columns:22px 1fr 1fr;gap:7px 9px;padding:10px 0}
- #thumbs .pair h3{font-size:15px;grid-column:2/-1}
- #thumbs .pair button{font-size:13px}
- #thumbs .pair button:first-of-type{grid-column:2}
+ #lock .opt,#full .opt,#text .opt{display:none}
 }
 @media (max-width:370px){
  #rail button{font-size:11px;padding-inline:3px}
@@ -123,7 +108,7 @@ input{height:52px;border:none;background:transparent;flex:1;width:0;min-width:0;
 <section id="slides" hidden aria-label="スライド">
   <div id="body"><div id="stage"><img id="img" alt="" draggable="false"></div><aside id="readable" hidden></aside></div>
   <nav id="rail" aria-label="スライド操作"><span id="progress"></span>
-    <div><button id="list">一覧</button><button id="text"><span id="mainText">文字<span class="opt">表示</span></span><span id="extraText" hidden><span class="opt">解説・</span>出典</span></button><button id="switch"><span id="toExtra">補足資料</span><span id="toMain" hidden>本編<span class="opt">に戻る</span></span></button></div>
+    <div><button id="list">一覧</button><button id="text"><span id="mainText">文字<span class="opt">表示</span></span><span id="extraText" hidden>解説・出典</span></button></div>
     <div><button id="back" aria-label="前のスライド">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="次のスライド">›</button></div>
     <div id="more"><button id="full" aria-label="全画面表示">全画面</button><button id="lock"><span class="opt">再</span>ロック</button></div>
   </nav>
@@ -134,36 +119,8 @@ input{height:52px;border:none;background:transparent;flex:1;width:0;min-width:0;
 (()=>{
 const $=id=>document.getElementById(id), portrait=matchMedia('(max-width:800px) and (orientation:portrait)');
 let items=[],pos=0,epoch=0,hold=null,slideGesture=0,fullTimer,bytes=null;
-let main=[],supp=[],reading=false,mainPos=0,mainText=false;
 const enc=new TextEncoder();
 function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
-function switchDeck(extra,p){
- if(extra&&!reading){mainPos=pos;mainText=!$('readable').hidden}
- reading=extra;items=extra?supp:main;
- $('toMain').hidden=$('extraText').hidden=!extra;
- $('toExtra').hidden=$('mainText').hidden=extra;
- $('text').setAttribute('aria-label',extra?'解説と出典を表示・非表示':'文字を表示・非表示');
- $('switch').setAttribute('aria-label',$('switch').title=extra?'本編に戻る':'補足資料を開く');
- desktop(extra?(portrait.matches||innerWidth>=990):mainText);
- move(extra?p:mainPos);
-}
-function contents(){
- if(!supp.length)return;
- const root=$('thumbs');root.replaceChildren();
- $('menu').classList.add('readings');$('menuTitle').textContent='補足資料　文献レビュー';
- for(let i=0;i<supp.length;i+=2){
-  const row=node('div','');row.className='pair';row.append(node('b',String(i/2+1).padStart(2,'0')),node('h3',supp[i].topic));
-  for(let n=i;n<i+2;n++){
-   const btn=node('button',n%2?'批判的吟味':'図解');btn.title=supp[n].title;
-   btn.setAttribute('aria-label',btn.textContent+'　'+supp[n].title);
-   btn.setAttribute('aria-current',String(reading&&pos===n));btn.onclick=()=>{hideGrid();switchDeck(true,n)};row.append(btn);
-  }
-  root.append(row);
- }
- $('menu').hidden=false;$('slides').inert=true;$('close').focus();$('menu').scrollTop=0;
- if(reading)root.children[Math.floor(pos/2)].scrollIntoView({block:'center'});
-}
-$('switch').onclick=()=>reading?switchDeck(false):contents();
 function showPassword(show){$('pw').type=show?'text':'password';$('reveal').textContent=show?'隠す':'表示';$('reveal').setAttribute('aria-pressed',String(show))}
 $('reveal').onclick=()=>showPassword($('pw').type==='password');
 function status(t,wait=false){$('state').textContent=t;$('state').className=wait?'wait':''}
@@ -172,7 +129,9 @@ function desktop(on){
 }
 function move(p){
  if(!items.length)return;
- pos=Math.max(0,Math.min(items.length-1,p));const page=items[pos];
+ pos=Math.max(0,Math.min(items.length-1,p));const page=items[pos],reading=!!page.sections;
+ $('mainText').hidden=reading;$('extraText').hidden=!reading;
+ $('text').setAttribute('aria-label',reading?'解説と出典を表示・非表示':'文字を表示・非表示');
  $('img').src=page.url;$('img').alt=page.title.replaceAll('\n',' ');
  $('count').textContent=(pos+1)+' / '+items.length;
  $('progress').style.width=(pos+1)/items.length*100+'%';
@@ -201,11 +160,10 @@ function move(p){
 function hideGrid(){$('menu').hidden=true;$('slides').inert=false;$('thumbs').replaceChildren()}
 function grid(){
  if(!items.length)return;
- if(reading)return contents();
- $('menu').classList.remove('readings');$('menuTitle').textContent='スライド一覧';
  const root=$('thumbs');root.replaceChildren();
  items.forEach((it,i)=>{const btn=document.createElement('button'),im=document.createElement('img'),nm=document.createElement('span');
- im.src=it.url;im.alt='';nm.textContent=String(i+1).padStart(2,'0')+'　'+it.title.replaceAll('\n','');btn.append(im,nm);
+ im.src=it.url;im.alt='';nm.textContent=String(i+1).padStart(2,'0')+'　'+it.title.replaceAll('\n','');if(it.sections)nm.prepend(node('small','補足 '+(i%2?'批判的吟味':'図解')));
+ btn.append(im,nm);
  btn.setAttribute('aria-current',String(pos===i));btn.onclick=()=>{hideGrid();move(i)};root.appendChild(btn)});
  $('menu').hidden=false;$('slides').inert=true;$('close').focus();root.children[pos].scrollIntoView({block:'center'});
 }
@@ -218,8 +176,8 @@ document.addEventListener('pointermove',()=>{if(focus())awake()});
 function clear(){
  epoch++;leave();hideGrid();$('slides').hidden=true;$('gate').hidden=false;$('pw').value='';showPassword(false);
  $('read').disabled=false;$('pw').disabled=false;$('img').removeAttribute('src');$('img').alt='';$('readable').replaceChildren();$('thumbs').replaceChildren();
- for(const it of [...main,...supp])URL.revokeObjectURL(it.url);
- main=[];supp=[];items=[];reading=false;pos=mainPos=0;mainText=false;hold=null;
+ for(const it of items)URL.revokeObjectURL(it.url);
+ items=[];pos=0;hold=null;
  $('menuTitle').textContent='スライド一覧';$('count').textContent='';$('progress').style.width='0%';status('');
 }
 $('lock').onclick=clear;
@@ -231,7 +189,7 @@ async function data(){
  const res=new Uint8Array(chunks.reduce((s,x)=>s+x.length,0));let off=0;for(const c of chunks){res.set(c,off);off+=c.length}
  if(res.length!==3773718)throw Error();bytes=res;return bytes;
 }
-async function readSupplement(key,run){
+async function appendSlides(key,run,slides){
  const r=await fetch('extra-270adeedb4328d23.bin',{credentials:'omit',mode:'same-origin',cache:'no-store',referrerPolicy:'no-referrer'});
  if(!r.ok)throw Error();
  const b=new Uint8Array(await r.arrayBuffer());
@@ -240,9 +198,9 @@ async function readSupplement(key,run){
  try{
   if(run!==epoch)return;
   const entries=JSON.parse(new TextDecoder().decode(buf));
-  if(!Array.isArray(entries)||!entries.length||entries.length%2)throw Error();
+  if(!Array.isArray(entries)||entries.length!==14)throw Error();
   for(const {svg,...entry} of entries){
-   const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));supp.push({...entry,url});
+   const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));slides.push({...entry,url});
   }
  }finally{new Uint8Array(buf).fill(0)}
 }
@@ -260,18 +218,17 @@ async function unlock(event){
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(16,28),additionalData:enc.encode('protected-slides-v1'),tagLength:128},key,buf.slice(28));
    if(run!==epoch){new Uint8Array(plain).fill(0);return}
    phase=2;const len=new DataView(plain).getUint32(0),rows=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,len)));
-   let start=4+len;items=main;
-   for(const [title,lines,sz] of rows){const u=URL.createObjectURL(new Blob([new Uint8Array(plain,start,sz)],{type:'image/png'}));items.push({title,lines,url:u});start+=sz}
+   let start=4+len;const slides=[];
+   for(const [title,lines,sz] of rows){const u=URL.createObjectURL(new Blob([new Uint8Array(plain,start,sz)],{type:'image/png'}));slides.push({title,lines,url:u});start+=sz}
    new Uint8Array(plain).fill(0);
-   $('switch').disabled=true;$('toExtra').textContent='読込中';
-   $('gate').hidden=true;$('slides').hidden=false;mainText=portrait.matches;switchDeck(false);status('');
    try{
-    await readSupplement(key,run);
-    if(run===epoch){$('switch').disabled=false;$('toExtra').textContent='補足資料';$('switch').title='補足資料を開く'}
-   }catch{
+    if(slides.length!==20)throw Error();
+    await appendSlides(key,run,slides);
     if(run!==epoch)return;
-    supp.forEach(it=>URL.revokeObjectURL(it.url));supp=[];
-    $('toExtra').textContent='読込失敗';$('switch').title='補足資料を開けませんでした。ページを再読み込みしてください。';
+    items=slides;
+    $('gate').hidden=true;$('slides').hidden=false;desktop(portrait.matches);move(0);status('');
+   }finally{
+    if(items!==slides)for(const slide of slides)URL.revokeObjectURL(slide.url);
    }
   }catch{
    if(epoch!==run)return;
@@ -284,7 +241,7 @@ $('box').addEventListener('submit',unlock);
 $('next').onclick=()=>move(pos+1);$('back').onclick=()=>move(pos-1);
 $('text').onclick=()=>desktop($('readable').hidden);
 $('list').onclick=grid;$('close').onclick=hideGrid;$('full').onclick=enter;$('exit').onclick=leave;
-portrait.addEventListener?.('change',()=>{mainText=portrait.matches;desktop(portrait.matches||(reading&&innerWidth>=990))});
+portrait.addEventListener?.('change',()=>desktop(portrait.matches));
 $('body').addEventListener('touchstart',ev=>{if(ev.touches.length===1){let a=ev.touches[0];hold=[a.clientX,a.clientY]}else hold=null},{passive:true});
 $('body').addEventListener('touchend',ev=>{if(!hold||ev.changedTouches.length!==1)return;const a=ev.changedTouches[0],dx=a.clientX-hold[0],dy=a.clientY-hold[1];hold=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5){if(ev.cancelable)ev.preventDefault();slideGesture=Date.now();move(pos+(dx<0?1:-1))}},{passive:false});
 $('stage').onclick=ev=>{if(Date.now()-slideGesture<360)return;const r=$('stage').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width;if(x<0.31)move(pos-1);else if(x>.69)move(pos+1);else if(focus())awake();else enter()};
