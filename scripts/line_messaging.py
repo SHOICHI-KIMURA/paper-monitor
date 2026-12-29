@@ -9,7 +9,9 @@ LOGGER = logging.getLogger(__name__)
 LINE_BROADCAST_URL = "https://api.line.me/v2/bot/message/broadcast"
 
 
-def notify_line(digest_url: str, papers: list[dict]) -> None:
+def notify_line(
+    digest_url: str, papers: list[dict], *, rhinology: tuple[str, int] | None = None
+) -> None:
     token = os.getenv("LINE_CHANNEL_TOKEN") or os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
     if not token:
         raise RuntimeError("LINE_CHANNEL_TOKEN is not set")
@@ -19,6 +21,11 @@ def notify_line(digest_url: str, papers: list[dict]) -> None:
         if (paper.get("classification") or {}).get("recommendation") == "必読"
     ][:3]
     lines = ["今週のPaper Digest", digest_url]
+    if rhinology is not None:
+        url, count = rhinology
+        lines.extend(["", f"鼻・副鼻腔だけ読む（{count}本）", url])
+        if must_reads:
+            lines.extend(["", "全領域の必読論文"])
     notion_failures = sum(
         1 for paper in papers if paper.get("notion_status") == "failed"
     )

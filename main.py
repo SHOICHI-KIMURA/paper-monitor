@@ -14,6 +14,7 @@ from scripts.if_filter import attach_if_metadata, keep_after_classification, loa
 from scripts.line_messaging import notify_line
 from scripts.llm_classify import classify_papers
 from scripts.notion_save import save_papers_to_notion
+from scripts.rhinology import publish_rhinology
 
 
 ROOT = Path(__file__).parent
@@ -60,8 +61,14 @@ def main() -> None:
     logger.info("Publishing digest")
     digest_url = publish_digest(digest_path)
 
+    try:
+        rhinology = publish_rhinology(candidates, digest_path, digest_url)
+    except Exception:
+        logger.exception("Nose section unavailable; sending the full digest only")
+        rhinology = None
+
     logger.info("Sending LINE notification")
-    notify_line(digest_url, candidates)
+    notify_line(digest_url, candidates, rhinology=rhinology)
 
     logger.info("Done")
 

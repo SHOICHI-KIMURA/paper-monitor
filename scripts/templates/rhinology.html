@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鼻・副鼻腔 {{ issue }} | ENT Paper Digest</title>
+  <style>
+    :root { --ink:#142f3d; --accent:#006b63; --muted:#506771; --rule:#d7e3e2; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:white; font:16px/1.75 system-ui,"Hiragino Sans","Yu Gothic",sans-serif; overflow-wrap:anywhere; }
+    .width { width:min(100% - 40px, 760px); margin:auto; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    a,summary { color:var(--accent); font-weight:600; text-underline-offset:4px; }
+    a:hover,summary:hover { text-decoration:underline; }
+    a:focus-visible,summary:focus-visible { outline:3px solid #f0a331; outline-offset:4px; }
+    nav { min-height:66px; }
+    .brand { font: bold 22px Georgia,serif; letter-spacing:-.03em; }
+    nav a,footer a,.source { text-decoration:none; font-size:14px; }
+    nav a { padding:10px 0; }
+    header { background:#103e44; color:white; }
+    header .row { padding:28px 0 30px; }
+    .section { font:bold 12px/1.4 system-ui,sans-serif; letter-spacing:.19em; color:#9be1cf; }
+    h1 { margin:5px 0; font-size:clamp(28px,6vw,38px); line-height:1.4; letter-spacing:.04em; }
+    header time,.total { font-size:14px; color:#d0e7e5; }
+    .count { text-align:right; line-height:1.25; }
+    .count b { font:normal 52px/1.1 Georgia,serif; margin-right:.1em; }
+    .total { display:block; margin-top:5px; }
+    article { padding:32px 0 24px; border-bottom:1px solid var(--rule); }
+    .meta { display:flex; align-items:baseline; gap:6px 12px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+    .rank { color:var(--accent); font-size:13px; font-weight:700; }
+    .must { color:#a03916; }
+    h2 { font:bold clamp(22px,4vw,28px)/1.27 Georgia,"Times New Roman",serif; letter-spacing:-.012em; margin:11px 0 17px; }
+    ul { margin:0 0 14px; padding-left:1.25em; }
+    li { padding-left:.15em; margin-top:7px; }
+    li::marker { color:#268479; }
+    .actions { display:flex; gap:12px; align-items:start; justify-content:space-between; }
+    details { flex:1; }
+    summary { cursor:pointer; padding:10px 0; font-size:14px; }
+    details ul { font-size:15px; color:var(--muted); }
+    .source { padding:9px 14px; background:#e5f4f0; border-radius:6px; white-space:nowrap; }
+    .empty { margin:34px 0; }
+    footer { padding:24px 0 40px; font-size:13px; color:var(--muted); }
+    .archive { display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+    .archive a { padding:9px 0; text-decoration:underline; }
+    @media(max-width:540px) {
+      nav { min-height:56px; }
+      .brand { font-size:19px; }
+      header .row { padding:21px 0; }
+      .count b { font-size:43px; }
+      article { padding:25px 0 20px; }
+      .meta { gap:4px 9px; font-size:13px; }
+      .actions:has(details[open]) { display:block; }
+      .source { display:inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="row width" aria-label="同じ週のダイジェスト">
+    <span class="brand" lang="en">ENT Paper Digest</span>
+    <a href="digest_{{ issue }}.html">全領域版へ →</a>
+  </nav>
+  <header>
+    <div class="width row">
+      <div>
+        <div class="section" lang="en">RHINOLOGY</div>
+        <h1>鼻・副鼻腔</h1>
+        <time datetime="{{ issue }}">{{ issue.year }}年{{ issue.month }}月{{ issue.day }}日号</time>
+      </div>
+      <div class="count"><b>{{ papers|length }}</b>本<span class="total">全{{ total }}本中</span></div>
+    </div>
+  </header>
+  <main class="width">
+    {% for paper in papers %}
+    {% set c = paper.get('classification') or {} %}
+    {% set rec = c.get('recommendation', '') %}
+    {% set why = c.get('why_important_for_ent', []) | select | list %}
+    <article>
+      <div class="meta">
+        {% if rec in ('必読', '要約保存') %}
+        <span class="rank{{ ' must' if rec == '必読' else '' }}">{{ rec }}</span>
+        {% endif %}
+        <span lang="en">{{ paper.journal }}</span>
+        <span>{{ paper.pub_date }}</span>
+      </div>
+      <h2 lang="en">{{ paper.title }}</h2>
+      <ul aria-label="日本語要約">
+        {% for line in c.get('japanese_summary_3lines', []) if line %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+      <div class="actions">
+        {% if why %}
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            {% for line in why %}
+            <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+        {% if paper.url and paper.url.startswith(('https://doi.org/', 'https://pubmed.ncbi.nlm.nih.gov/')) %}
+        <a class="source" href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+        {% endif %}
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">今週の全領域版に、鼻・副鼻腔に該当する論文はありませんでした。</p>
+    {% endfor %}
+  </main>
+  <footer class="width">
+    <div class="row">
+      <a href="rhinology.html">鼻・副鼻腔の最新号</a>
+      <a href="digest_{{ issue }}.html">全領域版へ →</a>
+    </div>
+    {% if previous %}
+    <div class="archive">
+      <span>過去の号</span>
+      {% for day in previous %}
+      <a href="rhinology_{{ day }}.html" aria-label="{{ day }}号">{{ day[5:7] }}/{{ day[8:] }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <p>全領域版からタイトル、AI分類、要約をもとに鼻科関連の論文を抽出しています。AIによる要約には誤りが含まれることがあります。詳細は原文をご確認ください。</p>
+  </footer>
+</body>
+</html>

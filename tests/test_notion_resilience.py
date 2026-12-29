@@ -50,6 +50,7 @@ class NotionSaveTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    @patch("main.publish_rhinology", return_value=("https://example.test/rhinology.html", 0))
     @patch("main.notify_line")
     @patch("main.publish_digest", return_value="https://example.test/index.html")
     @patch("main.render_digest", return_value="digest.html")
@@ -72,6 +73,7 @@ class PipelineTests(unittest.TestCase):
         render_digest: Mock,
         _publish_digest: Mock,
         notify_line_mock: Mock,
+        publish_rhinology_mock: Mock,
     ) -> None:
         paper = {
             "pmid": "123",
@@ -87,7 +89,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(paper["notion_status"], "failed")
         render_digest.assert_called_once_with([paper])
         notify_line_mock.assert_called_once_with(
-            "https://example.test/index.html", [paper]
+            "https://example.test/index.html", [paper], rhinology=publish_rhinology_mock.return_value
         )
 
 

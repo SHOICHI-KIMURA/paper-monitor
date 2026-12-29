@@ -12,6 +12,14 @@ PubMed新着から高インパクト誌の論文を取得し、LLMで耳鼻咽�
 - `docs/index.html` を最新Digestへ更新
 - LINE Messaging APIで固定URLと必読Top3を通知
 
+## 鼻・副鼻腔版
+
+同じLINEメッセージに「鼻・副鼻腔だけ読む（○本）」を併記します。友だち追加のやり直しは不要です。全領域版の必読3本はこれまでどおり全分野から選びます。
+
+- 固定URLは `DIGEST_BASE_URL` 直下の `rhinology.html` です。日付別の `rhinology_YYYY-MM-DD.html` には同日号の全領域版と直近4号へのリンクがあります。
+- 全領域版の掲載論文のうち、既存のAI分類が `rhinology`、英語タイトルに鼻科用語あり、日本語要約の2行以上に鼻科用語あり、のいずれかを満たすものを表示します。抽出条件は `scripts/rhinology.py` で調整できます。PubMedの再検索、AIの追加呼び出し、Notionへの追加保存は行いません。
+- 0本の週も今週号に更新します。鼻版の生成に失敗した場合は全領域版のみ通知します。LINEのURLに付く `?week=YYYY-MM-DD` は公開待ちの判定用です。公開が遅れている間は15秒ごとに最大3分、最新版を再確認します。
+
 ## 必要なSecrets
 
 GitHub Actions Secrets、またはローカルの `.env` に以下を設定してください。
