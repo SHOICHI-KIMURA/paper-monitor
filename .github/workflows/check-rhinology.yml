@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: pip install -q -r requirements.txt
@@ -24,6 +24,8 @@ jobs:
           conf = load_config()
           papers, total = fetch_records(build_query(conf, date(2026,12,27)), conf['max_results'])
           print("HITS", total, "LOADED", len(papers))
-          for p in papers[:8]:
-              print(p['pmid'], p['journal'], p['title'][:110])
+          import json
+          from scripts.rhinology import _TITLE
+          for p in papers:
+              print('RECORD',json.dumps([p['pmid'],p['title'],p['journal'],p['doi'],len(_TITLE.findall(p['abstract'])),p['publication_types']], ensure_ascii=False))
           PY
