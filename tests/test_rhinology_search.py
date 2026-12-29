@@ -18,6 +18,7 @@ def paper(pmid, title="Chronic rhinosinusitis", **extra):
                 url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", **extra)
 
 
+@patch.dict("os.environ", {"GEMINI_API_KEY": ""})
 class SearchTests(unittest.TestCase):
     def test_dedicated_query_separate_from_journal_limits_and_publication_dates(self):
         query = search.build_query(search.load_config(), date(2027, 1, 3))

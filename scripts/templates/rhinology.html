@@ -48,7 +48,9 @@
     .refs details { border-top:1px solid var(--rule); padding:4px 0; }
     .refs summary { font-size:16px; }
     .refs ul { margin:0; padding:0; list-style:none; }
-    .refs li { margin:0; padding:12px 0; border-top:1px dotted var(--rule); }
+    .refs li { margin:0; padding:16px 0; border-top:1px dotted var(--rule); }
+    .brief { margin:6px 0; font-size:15px; line-height:1.7; color:#173f43; }
+    .title-only { font-size:12px; color:var(--muted); margin-right:.65em; white-space:nowrap; }
     .refs a { display:block; text-decoration:none; color:var(--ink); line-height:1.45; }
     .refs a:hover { text-decoration:underline; }
     .refs small { display:block; color:var(--muted); line-height:1.45; margin-top:5px; }
@@ -142,7 +144,7 @@
     {% if groups %}
     <section class="refs" id="more">
       <h2 class="section-title">分野別の追加論文（{{ total - papers|length }}本）</h2>
-      <p class="hint">上の要約に含まれない論文です。分野を選ぶとタイトルからPubMedを開けます。</p>
+      <p class="hint">分野を開くと研究のポイントを日本語で読めます。英語のタイトルからPubMedへ移動できます。</p>
       {% for topic, items in groups.items() %}
       <details>
         <summary>{{ topic }}（{{ items|length }}本）</summary>
@@ -153,6 +155,11 @@
           {% for item in items %}
           <li data-pmid="{{ item.pmid }}">
             <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/{{ item.pmid }}/" target="_blank" rel="noopener noreferrer">{{ item.title }} ↗</a>
+            {% if item.brief_ja %}
+            <p class="brief">{% if item.title_only %}<span class="title-only">表題から</span>{% endif %}{{ item.brief_ja }}</p>
+            {% else %}
+            <p class="hint">日本語解説を取得できませんでした。タイトルから原文を確認できます。</p>
+            {% endif %}
             <small>{{ item.journal }} · {{ item.pub_date }} · PMID {{ item.pmid }}</small>
           </li>
           {% endfor %}

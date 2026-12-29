@@ -1,0 +1,40 @@
+name: Check Japanese notes for the December 27 additional papers
+on:
+  push:
+    branches: [rhinology-search-check]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt beautifulsoup4
+      - run: python -m unittest discover -s tests -v
+      - name: Preview the public Japanese notes only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-flash-latest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          from scripts.rhinology_notes import add_notes
+          from scripts.fetch_pubmed import fetch_pubmed_details
+          issue = BeautifulSoup(Path('docs/rhinology_2026-12-27.html').read_text(), 'html.parser')
+          ids = [li['data-pmid'] for li in issue.select('.refs li')]
+          assert len(ids) == len(set(ids)) == 62
+          records = {p.pmid: p.to_dict() for p in fetch_pubmed_details(ids)}
+          papers = [records[i] for i in ids]
+          add_notes(papers)
+          for p in papers:
+              print('JP-BRIEF',json.dumps([p['pmid'], p.get('brief_ja'), not bool(p['abstract'].strip())],ensure_ascii=False))
+          assert all(p.get('brief_ja') for p in papers)
+          PY

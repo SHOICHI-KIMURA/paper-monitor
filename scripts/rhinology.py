@@ -12,6 +12,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from scripts.digest_render import _sort_papers
 from scripts.llm_classify import classify_paper
+from scripts.rhinology_notes import add_notes
 from scripts.rhinology_search import build_query, fetch_records, identifiers, load_config, recent_ids
 
 LOGGER = logging.getLogger(__name__)
@@ -160,6 +161,10 @@ def publish_rhinology(
         LOGGER.exception("Independent query failed; using general digest only")
         shared, additions = combine(papers, [], prior)
 
+    try:
+        add_notes(additions)
+    except Exception:
+        LOGGER.exception("Short notes unavailable; preserving PubMed links and full summaries")
     total = render_issue(docs, issue, len(papers), shared, additions, stats)
     return urljoin(digest_url, f"rhinology.html?week={issue}"), total, len(additions) if stats else None
 
