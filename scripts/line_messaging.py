@@ -23,7 +23,7 @@ def notify_line(
     lines = ["今週のPaper Digest", digest_url]
     if rhinology is not None:
         url, count, extra = rhinology
-        source = f"独自検索で{extra}本追加" if extra is not None else "今回は全領域版からのみ"
+        source = f"独自検索で{extra}本追加" if extra is not None else "独自検索エラーのため全領域版からのみ"
         lines.extend(["", f"鼻・副鼻腔だけ読む（{count}本・{source}）", url])
         if must_reads:
             lines.extend(["", "全領域の必読論文"])

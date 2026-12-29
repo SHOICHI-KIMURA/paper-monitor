@@ -73,6 +73,8 @@ _TOPICS = [
 
 
 def topic(paper: dict) -> str:
+    if not _TITLE.search(paper["title"]):
+        return "抄録で見つけた関連候補"
     for name, pattern in _TOPICS:
         if re.search(pattern, paper["title"], re.I):
             return name
@@ -91,6 +93,8 @@ def relevant(paper: dict) -> bool:
 def priority(paper: dict) -> int:
     """Prioritize clinical evidence, then practice and surgical research."""
     t = paper["title"]
+    if not _TITLE.search(t):
+        return 0
     types = set(paper.get("publication_types", []))
     if types & {"Practice Guideline", "Guideline", "Randomized Controlled Trial",
                 "Meta-Analysis", "Systematic Review", "Clinical Trial, Phase III"} or re.search(
@@ -100,7 +104,7 @@ def priority(paper: dict) -> int:
             r"prospective|multicent|cohort|surgical outcomes|skill assessment|clinical trial|"
             r"treatment outcomes|recurrence|dupilumab|mepolizumab", t, re.I):
         return 2
-    return 0 if "Case Reports" in types or not _TITLE.search(t) else 1
+    return 0 if "Case Reports" in types else 1
 
 
 def combine(papers: list[dict], records: list[dict], previous: set[str]):
@@ -139,10 +143,6 @@ def publish_rhinology(
     issue = date.fromisoformat(digest_path.stem.removeprefix("digest_"))
     docs = Path(docs_dir)
     docs.mkdir(parents=True, exist_ok=True)
-    previous = sorted(
-        (p.stem.removeprefix("rhinology_") for p in docs.glob("rhinology_????-??-??.html")
-         if p.name < f"rhinology_{issue}.html"), reverse=True
-    )[:4]
     stats = None
     prior = recent_ids(docs, issue)
     try:
@@ -160,6 +160,16 @@ def publish_rhinology(
         LOGGER.exception("Independent query failed; using general digest only")
         shared, additions = combine(papers, [], prior)
 
+    total = render_issue(docs, issue, len(papers), shared, additions, stats)
+    return urljoin(digest_url, f"rhinology.html?week={issue}"), total, len(additions) if stats else None
+
+
+def render_issue(docs: Path, issue: date, general: int, shared: list[dict],
+                 additions: list[dict], stats: dict | None) -> int:
+    previous = sorted(
+        (p.stem.removeprefix("rhinology_") for p in docs.glob("rhinology_????-??-??.html")
+         if p.name < f"rhinology_{issue}.html"), reverse=True
+    )[:4]
     featured = list(shared)
     groups = defaultdict(list)
     for paper in additions:
@@ -176,9 +186,9 @@ def publish_rhinology(
     )
     page = env.get_template("rhinology.html").render(
         issue=issue, papers=_sort_papers(featured), total=total, previous=previous,
-        shared=len(shared), extra=len(additions), stats=stats, groups=groups, general=len(papers),
+        shared=len(shared), extra=len(additions), stats=stats, groups=groups, general=general,
     )
     (docs / f"rhinology_{issue}.html").write_text(page, encoding="utf-8")
     index = env.get_template("rhinology_index.html").render(issue=issue)
     (docs / "rhinology.html").write_text(index, encoding="utf-8")
-    return urljoin(digest_url, f"rhinology.html?week={issue}"), total, len(additions) if stats else None
+    return total

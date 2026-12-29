@@ -146,6 +146,9 @@
       {% for topic, items in groups.items() %}
       <details>
         <summary>{{ topic }}（{{ items|length }}本）</summary>
+        {% if topic == '抄録で見つけた関連候補' %}
+        <p class="hint">抄録で鼻科用語が3回以上登場した論文です。他分野が主題の研究も含みます。</p>
+        {% endif %}
         <ul>
           {% for item in items %}
           <li data-pmid="{{ item.pmid }}">
