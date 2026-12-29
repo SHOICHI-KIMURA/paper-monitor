@@ -38,6 +38,20 @@
     summary { cursor:pointer; padding:10px 0; font-size:14px; }
     details ul { font-size:15px; color:var(--muted); }
     .source { padding:9px 14px; background:#e5f4f0; border-radius:6px; white-space:nowrap; }
+    .stats { padding:18px 0; border-bottom:1px solid var(--rule); }
+    .stats p { margin:4px 0; font-size:13px; color:var(--muted); }
+    .stats b,.origin { color:var(--accent); }
+    .stats a { display:inline-block; padding:5px 0; font-size:14px; }
+    .section-title { font:700 20px/1.45 system-ui,sans-serif; margin:28px 0 2px; }
+    .hint { color:var(--muted); margin:6px 0 14px; font-size:14px; }
+    .refs { padding-bottom:14px; border-bottom:1px solid var(--rule); }
+    .refs details { border-top:1px solid var(--rule); padding:4px 0; }
+    .refs summary { font-size:16px; }
+    .refs ul { margin:0; padding:0; list-style:none; }
+    .refs li { margin:0; padding:12px 0; border-top:1px dotted var(--rule); }
+    .refs a { display:block; text-decoration:none; color:var(--ink); line-height:1.45; }
+    .refs a:hover { text-decoration:underline; }
+    .refs small { display:block; color:var(--muted); line-height:1.45; margin-top:5px; }
     .empty { margin:34px 0; }
     footer { padding:24px 0 40px; font-size:13px; color:var(--muted); }
     .archive { display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; margin:12px 0; }
@@ -66,12 +80,18 @@
         <h1>鼻・副鼻腔</h1>
         <time datetime="2026-12-27">2026年12月27日号</time>
       </div>
-      <div class="count"><b>2</b>本<span class="total">全15本中</span></div>
+      <div class="count"><b>72</b>本<span class="total">鼻科関連</span></div>
     </div>
   </header>
   <main class="width">
-    <article>
+    <section class="stats" aria-label="収集結果">
+      <div>全領域版から 2本 ＋ <b>独自検索で 70本追加</b></div>
+      <p>PubMed登録日 2026-12-18 〜 2026-12-27 ｜ 検索結果 146件</p>
+<a href="#more">分野別の追加論文 62本へ ↓</a>    </section>
+    <h2 class="section-title">日本語要約付きの論文（10本）</h2>
+    <article data-pmid="43235036">
       <div class="meta">
+        <span class="origin">全領域版</span>
         <span class="rank must">必読</span>
         <span lang="en">The Laryngoscope</span>
         <span>2026-12-23</span>
@@ -94,8 +114,34 @@
         <a class="source" href="https://doi.org/10.1002/lary.71129" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
       </div>
     </article>
-    <article>
+    <article data-pmid="43213281">
       <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank must">必読</span>
+        <span lang="en">Ear, nose, &amp; throat journal</span>
+        <span>2026-12-19</span>
+      </div>
+      <h2 lang="en">Simultaneous Bilateral Silver Nitrate Cauterization of the Nasal Septum in Children: Is the Fear of Septal Perforation Justified? A Systematic Review and Meta-Analysis.</h2>
+      <ul aria-label="日本語要約">
+        <li>小児の再発性前方鼻出血に対する両側同時硝酸銀焼灼術の安全性を評価したシステマティックレビュー・メタアナリシス。</li>
+        <li>443例の小児を対象とした7研究において鼻中隔穿孔は1例も報告されず、併合発生率は0.00%（上限95%信頼限界0.8%）であった。</li>
+        <li>痂皮形成や疼痛は濃度依存性（95%製剤で高い）であり、中隔穿孔のリスクは低いと考えられるが、長期的な再出血率は高率であった。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>中隔穿孔の懸念から片側ずつ時期をずらして施行されることが多かった小児の両側硝酸銀焼灼術について、穿孔リスクが極めて低いことを示している。</li>
+            <li>日常診療で頻度の高い小児鼻出血に対する外来処置の手順や通院回数の適正化に直結する知見である。</li>
+            <li>75%硝酸銀の使用が95%製剤と比較して痂皮形成や疼痛を軽減することが示されており、使用薬剤濃度の選択に役立つ。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.1177/01455613261520825" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43242567">
+      <div class="meta">
+        <span class="origin">全領域版</span>
         <span class="rank">要約保存</span>
         <span lang="en">The Laryngoscope</span>
         <span>2026-12-26</span>
@@ -118,6 +164,474 @@
         <a class="source" href="https://doi.org/10.1002/lary.71139" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
       </div>
     </article>
+    <article data-pmid="43218277">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Zhonghua er bi yan hou tou jing wai ke za zhi = Chinese journal of otorhinolaryngology head and neck surgery</span>
+        <span>2026-12-19</span>
+      </div>
+      <h2 lang="en">[Expert consensus on step-down pharmacotherapy for moderate-to-severe allergic rhinitis].</h2>
+      <ul aria-label="日本語要約">
+        <li>中等症から重症のアレルギー性鼻炎では、従来のステップアップ療法では初期の症状制御が不十分になりやすい課題がある。</li>
+        <li>重症度に応じて十分な強度の治療で迅速に症状と炎症を抑え、病勢安定後に漸減するステップダウン薬物療法の戦略が提唱された。</li>
+        <li>エビデンスと専門家意見を統合し、有効性と安全性のバランスを考慮した標準的な診断・治療フレームワークを提示している。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>耳鼻咽喉科日常診療で高頻度に遭遇する中等症〜重症アレルギー性鼻炎の薬物療法戦略に直結するため。</li>
+            <li>初期治療の強度を高めて速やかに寛解させ、その後に漸減するステップダウン療法の臨床判断基準として役立つため。</li>
+            <li>患者の生活の質や治療アドヒアランスの向上を目指した具体的な処方計画の参考になるため。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.3760/cma.j.cn115330-20260729-00440" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43238136">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Antibodies (Basel, Switzerland)</span>
+        <span>2026-12-18</span>
+      </div>
+      <h2 lang="en">Extracellular Galectin-10 and Charcot-Leyden Crystals During Dupilumab Treatment in Chronic Rhinosinusitis with Nasal Polyps.</h2>
+      <ul aria-label="日本語要約">
+        <li>重症CRSwNP患者27例を対象に、デュピルマブ12か月投与前後の副鼻腔粘膜生検でGal-10およびCLCの局在変化を解析した。</li>
+        <li>デュピルマブ治療により細胞外Gal-10分画が減少し、治療前に認めたCLC（7例）は治療後に全例で消失した。</li>
+        <li>細胞外Gal-10分画の減少は組織好酸球数の減少と相関したが、臨床スコア（NPS、SNOT-22、Sniffin&#39; Sticks）の変化とは相関しなかった。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>デュピルマブによるCRSwNPの組織好酸球性炎症（Gal-10、CLC）の抑制機序が局所組織レベルで示されている。</li>
+            <li>重症好酸球性副鼻腔炎に対する生物学的製剤治療の組織学的効果判定やバイオマーカー研究の知見となる。</li>
+            <li>組織マーカー（細胞外Gal-10）の変化が自他覚的臨床スコアの変化と直接相関しなかった点が示されている。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.3390/antib15060120" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43237253">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Journal of otolaryngology - head &amp; neck surgery = Le Journal d&#39;oto-rhino-laryngologie et de chirurgie cervico-faciale</span>
+        <span>2026-12-24</span>
+      </div>
+      <h2 lang="en">Evaluation of Safety and Effectiveness of the Novapak™ Nasal Sinus Packing and Stent in Patients Undergoing Endoscopic Sinus Surgery: An Observational Study.</h2>
+      <ul aria-label="日本語要約">
+        <li>ESS施行成人77例を対象に、キトサンベースの生体吸収性鼻パッキングNovapak™の安全性と有効性を検証した前向き単群観察研究。</li>
+        <li>術後14日および30日時点で95%以上の副鼻腔で癒着を認めず、出血コントロール（Boezaart 0-1）やSNOT-22スコアの改善が確認された。</li>
+        <li>機器関連有害事象は2例3件（重度癒着の重篤事象1件を含む）と少なく、全体として良好な安全性と術後治癒プロファイルを示した。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>ESS術後の癒着防止と確実な止血は鼻科手術の成績および患者QOLに直結する重要課題であるため。</li>
+            <li>抜去不要な新規キトサン系吸収性パッキングの臨床的な安全性・有効性プロファイルが示されているため。</li>
+            <li>Lund-KennedyスコアやSNOT-22を用いた術後評価がなされており、日常臨床での資材選択の参考となるため。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.1177/19160216261508485" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43236682">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Journal of inflammation research</span>
+        <span>2026-12-19</span>
+      </div>
+      <h2 lang="en">GPX4 Expression in Nasal Epithelium is Associated with Type 2 Inflammation, Epithelial Remodeling and Recurrence in CRSwNP.</h2>
+      <ul aria-label="日本語要約">
+        <li>鼻茸を伴う慢性副鼻腔炎（CRSwNP）においてフェロトーシスの重要制御因子GPX4の鼻上皮発現を解析した。</li>
+        <li>GPX4は好酸球性CRSwNPおよび再発鼻茸で高発現し、好酸球数、血清IgE値、自覚症状重症度（VAS）と正の相関を示した。</li>
+        <li>GPX4発現はCST1の上昇やMUC5Bの低下を伴うType 2上皮リモデリングと関連し、探索的予後予測バイオマーカーや創薬標的候補として示唆された。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>難治性・再発性の好酸球性副鼻腔炎（ECRSwNP）の病態においてフェロトーシス制御因子GPX4が関与することを示した。</li>
+            <li>初発例と比較して再発鼻茸組織でGPX4が有意に高く、術後再発リスクの予測マーカーとしての有用性が期待される。</li>
+            <li>CST1やMUC5Bの発現変化を含むType 2炎症下の上皮リモデリング機序の理解を深めるトランスレーショナルな知見である。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.2147/JIR.S646101" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43235487">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">The Laryngoscope</span>
+        <span>2026-12-23</span>
+      </div>
+      <h2 lang="en">Postoperative Pain and Analgesic Use After Septoplasty: A Prospective Cohort Study of 129 Patients.</h2>
+      <ul aria-label="日本語要約">
+        <li>鼻中隔矯正術を受けた成人129例を対象に術後疼痛の推移と鎮痛薬使用状況を前向きに評価した。</li>
+        <li>疼痛強度は術後2日目にVAS中央値32.0でピークに達し、術後9日目には術前レベル（10.0）に戻った。</li>
+        <li>弱オピオイドの使用は24.0%にとどまり、大半の症例は非オピオイド鎮痛薬で管理可能であった。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>耳鼻咽喉科で頻度の高い鼻中隔矯正術における客観的な疼痛推移と鎮痛薬使用実績が示されている。</li>
+            <li>術後のルーチンなオピオイド処方の必要性を否定し、適切な鎮痛薬管理の判断材料となる。</li>
+            <li>術前のVAS 45以上の疼痛が術後の疼痛負担増加と関連することが示されている。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.1002/lary.71143" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43231819">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference</span>
+        <span>2026-Jul</span>
+      </div>
+      <h2 lang="en">Skill Assessment in Endoscopic Sinus Surgery Based on Mini-FESS Motion Data Using Machine Learning.</h2>
+      <ul aria-label="日本語要約">
+        <li>耳鼻咽喉科医41名を対象に、mini-FESSのモーションデータを用いた手術技術評価の機械学習モデルを検証した。</li>
+        <li>7つの特徴量を用いたSVMモデルにより、Full-house FESSと同等水準となる中央値82.9%の分類精度を達成した。</li>
+        <li>短時間のmini-FESS動作解析が、Full-house FESS全体の習熟度を客観的に評価する実用的な代理指標になり得ることが示された。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>Full-house FESS全体のデータを取らずとも、短時間の基本手技（mini-FESS）で全体の習熟度を客観評価できる可能性が示された。</li>
+            <li>シミュレーショントレーニングにおける形成的評価の効率化や頻度向上に寄与する知見である。</li>
+            <li>若手耳鼻咽喉科医の内視鏡下副鼻腔手術手技の教育・客観的評価システムの構築に応用が期待される。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.1109/EMBC60369.2026.11837029" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <article data-pmid="43231717">
+      <div class="meta">
+        <span class="origin">鼻科独自検索</span>
+        <span class="rank">要約保存</span>
+        <span lang="en">Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference</span>
+        <span>2026-Jul</span>
+      </div>
+      <h2 lang="en">Who Benefits from Sinus Surgery? Comparing Generative AI and Supervised Machine Learning for Predicting Surgical Outcomes in Chronic Rhinosinusitis.</h2>
+      <ul aria-label="日本語要約">
+        <li>慢性副鼻腔炎手術における6か月後のSNOT-22改善（MCID達成）を術前データから予測する教師ありMLと生成AIを比較した。</li>
+        <li>最良のMLモデル（MLP）は精度85%を示したがAUROCは中程度であり、生成AIは識別能が劣り手術を過剰推奨する傾向を認めた。</li>
+        <li>自律的な手術推奨としてはMLが優れる一方、生成AIは臨床的妥当性のある要因を説明する共同意思決定支援に向いている可能性が示された。</li>
+      </ul>
+      <div class="actions">
+        <details>
+          <summary>耳鼻科での注目点</summary>
+          <ul>
+            <li>慢性副鼻腔炎において手術による恩恵が少ない症例を術前データからスクリーニングできるかという臨床的疑問に直結する。</li>
+            <li>生成AIを手術適応判断に利用する際、手術を過剰に推奨してしまうバイアスが存在することが示されている。</li>
+            <li>SNOT-22、CT・内視鏡重症度、ポリープ型、心理・疼痛併存疾患などの臨床指標が予測説明における重要因子として言及されている。</li>
+          </ul>
+        </details>
+        <a class="source" href="https://doi.org/10.1109/EMBC60369.2026.11836661" target="_blank" rel="noopener noreferrer">原文を開く ↗</a>
+      </div>
+    </article>
+    <section class="refs" id="more">
+      <h2 class="section-title">分野別の追加論文（62本）</h2>
+      <p class="hint">上の要約に含まれない論文です。分野を選ぶとタイトルからPubMedを開けます。</p>
+      <details>
+        <summary>手術・鼻閉（9本）</summary>
+        <ul>
+          <li data-pmid="43221686">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43221686/" target="_blank" rel="noopener noreferrer">Social Media Addiction in Patients Undergoing Closed Technique Rhinoplasty versus Septoplasty: A Prospective Comparative Study. ↗</a>
+            <small>Turkish archives of otorhinolaryngology · 2026-12-21 · PMID 43221686</small>
+          </li>
+          <li data-pmid="43243070">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43243070/" target="_blank" rel="noopener noreferrer">Nasal Ultrasound Biomicroscopy in Rhinoseptoplasty: A Standardized Acquisition Protocol and Reference Layer Atlas. ↗</a>
+            <small>Facial plastic surgery : FPS · 2026-12-26 · PMID 43243070</small>
+          </li>
+          <li data-pmid="43234014">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43234014/" target="_blank" rel="noopener noreferrer">Agreement between the Caliper Pinch Test and High-Resolution Ultrasound for Measuring Nasal Soft-Tissue Thickness in Latin American Rhinoplasty Candidates. ↗</a>
+            <small>Facial plastic surgery : FPS · 2026-12-23 · PMID 43234014</small>
+          </li>
+          <li data-pmid="43229385">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43229385/" target="_blank" rel="noopener noreferrer">Computational Fluid Dynamic Assessment of the Nasal Airways of Children With Cleft Lip and Palate. ↗</a>
+            <small>Orthodontics &amp; craniofacial research · 2026-12-22 · PMID 43229385</small>
+          </li>
+          <li data-pmid="43227716">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43227716/" target="_blank" rel="noopener noreferrer">Residual pyriform rim asymmetry in adults presenting for secondary cleft rhinoplasty: a pilot CT morphometric study. ↗</a>
+            <small>Journal of plastic, reconstructive &amp; aesthetic surgery : JPRAS · 2026-12-10 · PMID 43227716</small>
+          </li>
+          <li data-pmid="43219327">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43219327/" target="_blank" rel="noopener noreferrer">A rapid rasp-assisted submucosal inferior turbinate reduction technique. ↗</a>
+            <small>The Journal of laryngology and otology · 2026-12-21 · PMID 43219327</small>
+          </li>
+          <li data-pmid="43219124">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43219124/" target="_blank" rel="noopener noreferrer">Impact of Functional Nasal Surgery on Sleep-Disordered Breathing in Patients With Cleft Nasal Deformities. ↗</a>
+            <small>The Journal of craniofacial surgery · 2026-12-21 · PMID 43219124</small>
+          </li>
+          <li data-pmid="43217487">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43217487/" target="_blank" rel="noopener noreferrer">Non-Surgical Rhinoplasty with a Two-Session, Four-Point Hyaluronic Acid Technique: Safety and Complication Profile in a Retrospective Study of 224 Patients. ↗</a>
+            <small>Clinical, cosmetic and investigational dermatology · 2026-12-15 · PMID 43217487</small>
+          </li>
+          <li data-pmid="43216241">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43216241/" target="_blank" rel="noopener noreferrer">Costoperichondrial Graft (CPG) 8th or 9th Rib Using &#34;No Carve&#34; Technique for Caudal Septal Extension/Replacement Graft or Dorsal Replacement Graft in Rhinoplasty. ↗</a>
+            <small>Facial plastic surgery &amp; aesthetic medicine · 2026-12-19 · PMID 43216241</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>腫瘍・病理（7本）</summary>
+        <ul>
+          <li data-pmid="43213751">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43213751/" target="_blank" rel="noopener noreferrer">Comparison of survival and failure patterns in synchronous vs. metachronous sinonasal IP-SCC: a retrospective cohort study. ↗</a>
+            <small>Frontiers in oncology · 2026-12-04 · PMID 43213751</small>
+          </li>
+          <li data-pmid="43238840">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43238840/" target="_blank" rel="noopener noreferrer">Hybrid Peripheral Nerve Sheath Tumors of the Head and Neck: A Scoping Review with an Illustrative Case of Sinonasal Hybrid Schwannoma/Perineuroma. ↗</a>
+            <small>Journal of personalized medicine · 2026-11-27 · PMID 43238840</small>
+          </li>
+          <li data-pmid="43218951">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43218951/" target="_blank" rel="noopener noreferrer">Sinonasal papilloma: a retrospective epidemiological and histopathological study. ↗</a>
+            <small>Romanian journal of morphology and embryology = Revue roumaine de morphologie et embryologie · 2026 · PMID 43218951</small>
+          </li>
+          <li data-pmid="43207164">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43207164/" target="_blank" rel="noopener noreferrer">Heat Shock Protein 47 Inhibition Reduces Invasion But Not Wound Repair in Sinonasal Inverted Papilloma. ↗</a>
+            <small>International forum of allergy &amp; rhinology · 2026-12-17 · PMID 43207164</small>
+          </li>
+          <li data-pmid="43239364">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43239364/" target="_blank" rel="noopener noreferrer">Identification of HPV-Related Multiphenotypic Sinonasal Carcinoma Among Tumors Diagnosed as Sinonasal Adenoid Cystic Carcinoma: A Retrospective Descriptive Case Series with a Detailed Case Report. ↗</a>
+            <small>Reports (MDPI) · 2026-12-05 · PMID 43239364</small>
+          </li>
+          <li data-pmid="43239355">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43239355/" target="_blank" rel="noopener noreferrer">Chronic Granulomatous Invasive Fungal Sinusitis Mimicking Maxillary Sinus Malignancy: A Case Report. ↗</a>
+            <small>Reports (MDPI) · 2026-11-27 · PMID 43239355</small>
+          </li>
+          <li data-pmid="43219383">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43219383/" target="_blank" rel="noopener noreferrer">SMARCB1 (INI1)-Deficient Sinonasal Carcinoma With Intraoperative Cerebrospinal Fluid Leak Repair and Longitudinal Postoperative Imaging: A Case Report. ↗</a>
+            <small>Cureus · 2026-11-20 · PMID 43219383</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>抄録で見つけた関連候補（6本）</summary>
+        <p class="hint">抄録で鼻科用語が3回以上登場した論文です。他分野が主題の研究も含みます。</p>
+        <ul>
+          <li data-pmid="43229551">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43229551/" target="_blank" rel="noopener noreferrer">Papillomas of the Upper Aerodigestive and Lower Respiratory Tracts: Clinicopathological and Molecular Perspectives. ↗</a>
+            <small>Pathology international · 2026-Dec · PMID 43229551</small>
+          </li>
+          <li data-pmid="43235641">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43235641/" target="_blank" rel="noopener noreferrer">[Safety assessment of ultrarush subcutaneous immunotherapy with allergen products of Peking Union Medical College Hospital for allergic diseases]. ↗</a>
+            <small>Zhonghua yu fang yi xue za zhi [Chinese journal of preventive medicine] · 2026-Dec-06 · PMID 43235641</small>
+          </li>
+          <li data-pmid="43234273">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43234273/" target="_blank" rel="noopener noreferrer">Long-Term Atopic and Allergic Outcomes After Kawasaki Disease. ↗</a>
+            <small>The Journal of pediatrics · 2026-12-23 · PMID 43234273</small>
+          </li>
+          <li data-pmid="43222486">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43222486/" target="_blank" rel="noopener noreferrer">Health-related quality of life in children and adolescents with hereditary hemorrhagic telangiectasia. ↗</a>
+            <small>Archivos argentinos de pediatria · 2026-12-24 · PMID 43222486</small>
+          </li>
+          <li data-pmid="43214865">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43214865/" target="_blank" rel="noopener noreferrer">To Bleed or not to Bleed: Managing Acute Pulmonary Embolism in Hereditary Haemorrhagic Telangiectasia. ↗</a>
+            <small>European journal of case reports in internal medicine · 2026-11-23 · PMID 43214865</small>
+          </li>
+          <li data-pmid="43207961">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43207961/" target="_blank" rel="noopener noreferrer">Imaging Manifestations of Extra-Axial Head and Neck IgG4-Related Disease: A 12-Patient Case Series. ↗</a>
+            <small>Therapeutic advances in allergy and rhinology · 2026-12-13 · PMID 43207961</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>副鼻腔炎・鼻茸（16本）</summary>
+        <ul>
+          <li data-pmid="43207838">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43207838/" target="_blank" rel="noopener noreferrer">Ethmoid/maxillary ratio as a shared independent imaging biomarker for postoperative recurrence: a retrospective cohort study of pediatric versus adult CRSwNP patients. ↗</a>
+            <small>Frontiers in medicine · 2026-12-03 · PMID 43207838</small>
+          </li>
+          <li data-pmid="43241191">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43241191/" target="_blank" rel="noopener noreferrer">Within-patient blood eosinophil-symptom coupling in eosinophilic chronic rhinosinusitis. ↗</a>
+            <small>Allergology international : official journal of the Japanese Society of Allergology · 2026-12-24 · PMID 43241191</small>
+          </li>
+          <li data-pmid="43238525">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43238525/" target="_blank" rel="noopener noreferrer">Effects of Alternaria alternata and Aspergillus fumigatus on Chemokine Production and Inflammatory Cell Migration in Nasal Epithelial Cells Across Chronic Rhinosinusitis Endotypes. ↗</a>
+            <small>Journal of fungi (Basel, Switzerland) · 2026-12-17 · PMID 43238525</small>
+          </li>
+          <li data-pmid="43234380">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43234380/" target="_blank" rel="noopener noreferrer">Fever and marked C-reactive protein elevation during posaconazole therapy for sphenoid fungal sinusitis. ↗</a>
+            <small>Drug discoveries &amp; therapeutics · 2026-12-24 · PMID 43234380</small>
+          </li>
+          <li data-pmid="43233268">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43233268/" target="_blank" rel="noopener noreferrer">Chronic rhinosinusitis: An overview of diagnosis and management. ↗</a>
+            <small>JAAPA : official journal of the American Academy of Physician Assistants · 2026-12-23 · PMID 43233268</small>
+          </li>
+          <li data-pmid="43231891">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43231891/" target="_blank" rel="noopener noreferrer">Nationwide EHR-Based Chronic Rhinosinusitis Prediction using Demographic-Stratified Models. ↗</a>
+            <small>Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference · 2026-Jul · PMID 43231891</small>
+          </li>
+          <li data-pmid="43230660">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43230660/" target="_blank" rel="noopener noreferrer">Prescribing Practices of Intranasal Corticosteroids for Chronic Rhinosinusitis Among Canadian Otolaryngologists: A Survey Study and Recommendations. ↗</a>
+            <small>Journal of otolaryngology - head &amp; neck surgery = Le Journal d&#39;oto-rhino-laryngologie et de chirurgie cervico-faciale · 2026-12-23 · PMID 43230660</small>
+          </li>
+          <li data-pmid="43228192">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43228192/" target="_blank" rel="noopener noreferrer">Tissue MZB1 marks a Type 2-associated neutrophilic-remodeling phenotype in chronic rhinosinusitis with nasal polyps. ↗</a>
+            <small>Annals of allergy, asthma &amp; immunology : official publication of the American College of Allergy, Asthma, &amp; Immunology · 2026-12-22 · PMID 43228192</small>
+          </li>
+          <li data-pmid="43223094">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43223094/" target="_blank" rel="noopener noreferrer">Identification of a six-gene mitochondrial damage-associated signature in chronic rhinosinusitis with nasal polyps: An exploratory transcriptomic study. ↗</a>
+            <small>Brazilian journal of otorhinolaryngology · 2026-12-21 · PMID 43223094</small>
+          </li>
+          <li data-pmid="43218845">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43218845/" target="_blank" rel="noopener noreferrer">Cytokine Profiling in Gulf War Illness-Associated Rhinosinusitis Reveals a Type 2-Predominant Endotype. ↗</a>
+            <small>Journal of occupational and environmental medicine · 2026-12-21 · PMID 43218845</small>
+          </li>
+          <li data-pmid="43216989">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43216989/" target="_blank" rel="noopener noreferrer">Cell type-specific regulatory mechanisms of autophagy in chronic rhinosinusitis. ↗</a>
+            <small>Current opinion in allergy and clinical immunology · 2026-12-17 · PMID 43216989</small>
+          </li>
+          <li data-pmid="43216970">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43216970/" target="_blank" rel="noopener noreferrer">Systemic and Local Vitamin D Signaling in Chronic Rhinosinusitis With Nasal Polyps. ↗</a>
+            <small>The Annals of otology, rhinology, and laryngology · 2026-12-19 · PMID 43216970</small>
+          </li>
+          <li data-pmid="43214556">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43214556/" target="_blank" rel="noopener noreferrer">Association of the eosinophil-to-neutrophil ratio with coagulation-fibrinolysis alterations in chronic rhinosinusitis with nasal polyps. ↗</a>
+            <small>The World Allergy Organization journal · 2026-12-08 · PMID 43214556</small>
+          </li>
+          <li data-pmid="43212563">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43212563/" target="_blank" rel="noopener noreferrer">Glycolysis-high SPP1⁺ macrophages promote inflammation and tissue remodeling through the SPP1-CD44 axis in eosinophilic chronic rhinosinusitis with nasal polyps. ↗</a>
+            <small>Respiratory research · 2026-07-22 · PMID 43212563</small>
+          </li>
+          <li data-pmid="43209513">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43209513/" target="_blank" rel="noopener noreferrer">Blood Eosinophil Count as a Biomarker of Phenotype Diversity in Chronic Rhinosinusitis With Nasal Polyps. ↗</a>
+            <small>Journal of investigational allergology &amp; clinical immunology · 2026-12-18 · PMID 43209513</small>
+          </li>
+          <li data-pmid="43213632">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43213632/" target="_blank" rel="noopener noreferrer">Serratia marcescens Maxillary Sinusitis and Ethmoiditis in an HIV-Positive Patient Caused by Dental Implant Migrating into the Maxillary Sinus. ↗</a>
+            <small>Oral (Basel, Switzerland) · 2026-02-03 · PMID 43213632</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>その他の鼻科研究（8本）</summary>
+        <ul>
+          <li data-pmid="43243509">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43243509/" target="_blank" rel="noopener noreferrer">Isotonic saline nasal irrigation relieves nasal congestion in infants. ↗</a>
+            <small>The American journal of nursing · 2027-12-23 · PMID 43243509</small>
+          </li>
+          <li data-pmid="43237162">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43237162/" target="_blank" rel="noopener noreferrer">Comparing Patient Adherence With Nasal Sprays, Nasal Irrigations, and Oral Medications. ↗</a>
+            <small>The Annals of otology, rhinology, and laryngology · 2026-12-24 · PMID 43237162</small>
+          </li>
+          <li data-pmid="43231131">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43231131/" target="_blank" rel="noopener noreferrer">Individual bacterial taxa drive colonization resistance to methicillin-resistant Staphylococcus aureus in human nasal microbiome samples. ↗</a>
+            <small>mSystems · 2026-12-23 · PMID 43231131</small>
+          </li>
+          <li data-pmid="43229469">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43229469/" target="_blank" rel="noopener noreferrer">Nasal Secretions for Immunological Analysis: Optimization of Sampling and Processing Methods. ↗</a>
+            <small>Clinical and translational allergy · 2026-Dec · PMID 43229469</small>
+          </li>
+          <li data-pmid="43213593">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43213593/" target="_blank" rel="noopener noreferrer">The Effect of RAMPA Therapy on the Volumetric Evaluation of the Nasal Cavity and Sinus: A Comparative Statistical Analysis in Patients with Clear Versus Opacified Paranasal Sinuses. ↗</a>
+            <small>Oral (Basel, Switzerland) · 2026-01-08 · PMID 43213593</small>
+          </li>
+          <li data-pmid="43235707">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43235707/" target="_blank" rel="noopener noreferrer">[Surgical highlights of 2026 Rhinology Annual Conference: endoscopic transnasal resection of a mixed hemangioma in anterior skull base]. ↗</a>
+            <small>Zhonghua er bi yan hou tou jing wai ke za zhi = Chinese journal of otorhinolaryngology head and neck surgery · 2026-Nov-07 · PMID 43235707</small>
+          </li>
+          <li data-pmid="43229839">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43229839/" target="_blank" rel="noopener noreferrer">Orbital Exenteration as a Surgical Escalation Strategy in Severe Rhino-Orbital Mucormycosis Associated with Diabetic Ketoacidosis: A Retrospective Case Series. ↗</a>
+            <small>Beyoglu eye journal · 2026-12-15 · PMID 43229839</small>
+          </li>
+          <li data-pmid="43214310">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43214310/" target="_blank" rel="noopener noreferrer">Post-Traumatic Internal Maxillary Artery Pseudoaneurysm Presenting as an Expansile Mass in the Maxillary Sinus: A Case Report. ↗</a>
+            <small>Journal of the Korean Society of Radiology · 2026-11-19 · PMID 43214310</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>嗅覚（3本）</summary>
+        <ul>
+          <li data-pmid="43242867">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43242867/" target="_blank" rel="noopener noreferrer">Impaired olfactory function in children with perennial allergic rhinitis: Associations with nasal airflow and developmental factors. ↗</a>
+            <small>International journal of pediatric otorhinolaryngology · 2026-12-24 · PMID 43242867</small>
+          </li>
+          <li data-pmid="43234909">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43234909/" target="_blank" rel="noopener noreferrer">Chil4 regulates basal cell activation and neuronal differentiation in olfactory epithelium regeneration. ↗</a>
+            <small>Communications biology · 2026-09-19 · PMID 43234909</small>
+          </li>
+          <li data-pmid="43233449">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43233449/" target="_blank" rel="noopener noreferrer">Lacrimal History Part 112: Ipsilateral Nasal Dryness, Hyposmia or Anosmia in Nasolacrimal Duct Obstructions-Historical Perspectives. ↗</a>
+            <small>International ophthalmology clinics · 2027-01-01 · PMID 43233449</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>鼻炎・アレルギー（11本）</summary>
+        <ul>
+          <li data-pmid="43242791">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43242791/" target="_blank" rel="noopener noreferrer">Observable signs versus nasal symptoms in pediatric allergic rhinitis: The Perception Gap in sleep-related quality of life. ↗</a>
+            <small>Auris, nasus, larynx · 2026-12-26 · PMID 43242791</small>
+          </li>
+          <li data-pmid="43240931">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43240931/" target="_blank" rel="noopener noreferrer">Functional IgE Reactivity to Rose Pollen in Children with May Seasonal Allergic Rhinitis Living in an Urban Area with Extensive Rose Planting. ↗</a>
+            <small>Acta medica Okayama · 2026-Dec · PMID 43240931</small>
+          </li>
+          <li data-pmid="43240522">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43240522/" target="_blank" rel="noopener noreferrer">S100A8/A9 amplifies the NET-DNA-driven cGAS/STING-necroptosis feedback loop in HDM-induced allergic rhinitis. ↗</a>
+            <small>International immunopharmacology · 2026-12-24 · PMID 43240522</small>
+          </li>
+          <li data-pmid="43236983">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43236983/" target="_blank" rel="noopener noreferrer">Prevalence and risk factors of asthma, allergic rhinitis, and eczema among health sciences students in Jeddah, Saudi Arabia: A cross-sectional study. ↗</a>
+            <small>Journal of family medicine and primary care · 2026-11-30 · PMID 43236983</small>
+          </li>
+          <li data-pmid="43235640">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43235640/" target="_blank" rel="noopener noreferrer">[Study on the effectiveness and safety of sublingual spray immunotherapy in children with allergic rhinitis with or without asthma]. ↗</a>
+            <small>Zhonghua yu fang yi xue za zhi [Chinese journal of preventive medicine] · 2026-Dec-06 · PMID 43235640</small>
+          </li>
+          <li data-pmid="43234859">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43234859/" target="_blank" rel="noopener noreferrer">Allergic rhinitis in primary care: Navigating diagnostic uncertainty, treatment failure and referral. ↗</a>
+            <small>NPJ primary care respiratory medicine · 2026-09-18 · PMID 43234859</small>
+          </li>
+          <li data-pmid="43219944">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43219944/" target="_blank" rel="noopener noreferrer">Global research trends and therapeutic evolution of biologic agents in allergic rhinitis: A bibliometric analysis. ↗</a>
+            <small>Pakistan journal of pharmaceutical sciences · 2027-Mar-01 · PMID 43219944</small>
+          </li>
+          <li data-pmid="43219577">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43219577/" target="_blank" rel="noopener noreferrer">NCAPD3 expression is associated with altered glycolytic gene signatures in allergic rhinitis. ↗</a>
+            <small>The journal of allergy and clinical immunology. Global · 2026-11-19 · PMID 43219577</small>
+          </li>
+          <li data-pmid="43215024">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43215024/" target="_blank" rel="noopener noreferrer">Correlation analysis of cytokine levels and Th2, Th17, and Treg cells in allergic rhinitis. ↗</a>
+            <small>Journal of medical biochemistry · 2026-Sep-03 · PMID 43215024</small>
+          </li>
+          <li data-pmid="43213909">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43213909/" target="_blank" rel="noopener noreferrer">Ocular biometric parameters in pediatric allergic rhinitis: sex differences and allergen-specific associations. ↗</a>
+            <small>Frontiers in pediatrics · 2026-12-04 · PMID 43213909</small>
+          </li>
+          <li data-pmid="43213849">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43213849/" target="_blank" rel="noopener noreferrer">Integrated Transcriptomic Analysis Identifies EFR3A and TCF12 as Candidate Genes Shared Between Allergic Rhinitis and Obstructive Sleep Apnea. ↗</a>
+            <small>Journal of asthma and allergy · 2026-12-13 · PMID 43213849</small>
+          </li>
+        </ul>
+      </details>
+      <details>
+        <summary>鼻出血（2本）</summary>
+        <ul>
+          <li data-pmid="43209975">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43209975/" target="_blank" rel="noopener noreferrer">Dual Role of Intramaxillary Balloon Tamponade in Delayed Massive Epistaxis After Facial Trauma. ↗</a>
+            <small>The Journal of craniofacial surgery · 2026-12-18 · PMID 43209975</small>
+          </li>
+          <li data-pmid="43208833">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/43208833/" target="_blank" rel="noopener noreferrer">Platelet Indices and Coagulation Parameters in Pediatric Recurrent Epistaxis: A Novel Investigation of the Platelet Large Cell Ratio (P-LCR). ↗</a>
+            <small>International archives of otorhinolaryngology · 2026-12-17 · PMID 43208833</small>
+          </li>
+        </ul>
+      </details>
+    </section>
   </main>
   <footer class="width">
     <div class="row">
@@ -131,7 +645,8 @@
       <a href="rhinology_2026-12-06.html" aria-label="2026-12-06号">12/06</a>
       <a href="rhinology_2026-11-29.html" aria-label="2026-11-29号">11/29</a>
     </div>
-    <p>全領域版からタイトル、AI分類、要約をもとに鼻科関連の論文を抽出しています。AIによる要約には誤りが含まれることがあります。詳細は原文をご確認ください。</p>
+    <p>全領域版（15本）に加えて、掲載誌やIFを限定せずに鼻科関連の論文を探します。重複と直近5週間の掲載分を除き、独自検索の論文は臨床試験やレビューなどを優先して一部を要約します。AIによる要約には誤りが含まれることがあります。詳細は原文をご確認ください。</p>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%28%22rhinosinusitis%22%5Btiab%5D+OR+%22sinusitis%22%5Btiab%5D+OR+%22CRSwNP%22%5Btiab%5D+OR+%22CRSsNP%22%5Btiab%5D+OR+%22CRSw%2FoNP%22%5Btiab%5D+OR+%22ECRS%22%5Btiab%5D+OR+%22nasal+polyp%2A%22%5Btiab%5D+OR+%22sinonasal%22%5Btiab%5D+OR+%22paranasal+sinus%2A%22%5Btiab%5D+OR+%22sinus+surgery%22%5Btiab%5D+OR+%22endoscopic+sinus%22%5Btiab%5D+OR+%22nasal+surgery%22%5Btiab%5D+OR+%22nasal+endoscopy%22%5Btiab%5D+OR+%22endoscopic+endonasal%22%5Btiab%5D+OR+%22septoplasty%22%5Btiab%5D+OR+%22rhinoplasty%22%5Btiab%5D+OR+%22septorhinoplasty%22%5Btiab%5D+OR+%22nasal+septum%22%5Btiab%5D+OR+%22nasal+valve%22%5Btiab%5D+OR+%22turbinate%2A%22%5Btiab%5D+OR+%22epistaxis%22%5Btiab%5D+OR+%22rhinitis%22%5Btiab%5D+OR+%22rhinoconjunctivitis%22%5Btiab%5D+OR+%22rhinorrhea%22%5Btiab%5D+OR+%22rhinorrhoea%22%5Btiab%5D+OR+%22nasal+obstruction%22%5Btiab%5D+OR+%22nasal+congestion%22%5Btiab%5D+OR+%22nasal+irrigation%22%5Btiab%5D+OR+%22nasal+lavage%22%5Btiab%5D+OR+%22nasal+microbi%2A%22%5Btiab%5D+OR+%22nasal+mucosa%22%5Btiab%5D+OR+%22nasal+cavity%22%5Btiab%5D+OR+%22olfactory+dysfunction%22%5Btiab%5D+OR+%22olfactory+disorder%2A%22%5Btiab%5D+OR+%22olfactory+training%22%5Btiab%5D+OR+%22olfactory+loss%22%5Btiab%5D+OR+%22smell+loss%22%5Btiab%5D+OR+%22anosmia%22%5Btiab%5D+OR+%22hyposmia%22%5Btiab%5D+OR+%22parosmia%22%5Btiab%5D+OR+%22phantosmia%22%5Btiab%5D+OR+%22SNOT-22%22%5Btiab%5D+OR+%22nasal%22%5Bti%5D+OR+%22rhinolog%2A%22%5Bti%5D+OR+%22olfact%2A%22%5Bti%5D+OR+%22ethmoid%2A%22%5Bti%5D+OR+%22sphenoid%2A%22%5Bti%5D+OR+%22FESS%22%5Bti%5D+OR+%22antrostomy%22%5Bti%5D+OR+%22choanal%22%5Bti%5D+OR+%22nosebleed%2A%22%5Bti%5D+OR+%22Rhinology%22%5Bjour%5D+OR+%22Int+Forum+Allergy+Rhinol%22%5Bjour%5D+OR+%22Am+J+Rhinol+Allergy%22%5Bjour%5D%29+AND+%282026%2F12%2F18%5Bcrdt%5D+%3A+2026%2F12%2F27%5Bcrdt%5D%29+NOT+%28%22Retracted+Publication%22%5Bpt%5D+OR+%22Retraction+of+Publication%22%5Bpt%5D+OR+%22Published+Erratum%22%5Bpt%5D%29" target="_blank" rel="noopener noreferrer">この号の検索式をPubMedで開く ↗</a>
   </footer>
 </body>
 </html>

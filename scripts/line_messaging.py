@@ -10,7 +10,7 @@ LINE_BROADCAST_URL = "https://api.line.me/v2/bot/message/broadcast"
 
 
 def notify_line(
-    digest_url: str, papers: list[dict], *, rhinology: tuple[str, int] | None = None
+    digest_url: str, papers: list[dict], *, rhinology: tuple[str, int, int | None] | None = None
 ) -> None:
     token = os.getenv("LINE_CHANNEL_TOKEN") or os.getenv("LINE_CHANNEL_ACCESS_TOKEN")
     if not token:
@@ -22,8 +22,9 @@ def notify_line(
     ][:3]
     lines = ["今週のPaper Digest", digest_url]
     if rhinology is not None:
-        url, count = rhinology
-        lines.extend(["", f"鼻・副鼻腔だけ読む（{count}本）", url])
+        url, count, extra = rhinology
+        source = f"独自検索で{extra}本追加" if extra is not None else "独自検索エラーのため全領域版からのみ"
+        lines.extend(["", f"鼻・副鼻腔だけ読む（{count}本・{source}）", url])
         if must_reads:
             lines.extend(["", "全領域の必読論文"])
     notion_failures = sum(
