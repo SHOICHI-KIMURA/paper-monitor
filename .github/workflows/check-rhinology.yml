@@ -1,0 +1,29 @@
+name: Verify independent rhinology retrieval
+on:
+  push:
+    branches: [rhinology-search-check]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - name: Verify PubMed retrieval without LINE or Notion
+        run: |
+          python - <<'PY'
+          from datetime import date
+          from scripts.rhinology_search import build_query, fetch_records, load_config
+          conf = load_config()
+          papers, total = fetch_records(build_query(conf, date(2026,12,27)), conf['max_results'])
+          print("HITS", total, "LOADED", len(papers))
+          for p in papers[:8]:
+              print(p['pmid'], p['journal'], p['title'][:110])
+          PY

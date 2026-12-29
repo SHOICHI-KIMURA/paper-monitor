@@ -1,0 +1,54 @@
+# 鼻科領域は全領域版の採用誌・IFに依存せず、PubMed新規登録日で検索する。
+# 日曜の実行時刻のずれに備えて3日分重ね、直近の鼻版に既出の論文は除外。
+lookback_days: 10
+max_results: 500
+max_new_summaries: 8
+
+# 掲載誌を問わずタイトル・抄録を検索。
+terms:
+  - rhinosinusitis
+  - sinusitis
+  - CRSwNP
+  - CRSsNP
+  - CRSw/oNP
+  - ECRS
+  - nasal polyp*
+  - sinonasal
+  - paranasal sinus*
+  - sinus surgery
+  - endoscopic sinus
+  - nasal surgery
+  - nasal endoscopy
+  - endoscopic endonasal
+  - septoplasty
+  - rhinoplasty
+  - septorhinoplasty
+  - nasal septum
+  - nasal valve
+  - turbinate*
+  - epistaxis
+  - rhinitis
+  - rhinoconjunctivitis
+  - rhinorrhea
+  - rhinorrhoea
+  - nasal obstruction
+  - nasal congestion
+  - nasal irrigation
+  - nasal lavage
+  - nasal microbi*
+  - nasal mucosa
+  - nasal cavity
+  - olfactory dysfunction
+  - olfactory disorder*
+  - olfactory training
+  - olfactory loss
+  - smell loss
+  - anosmia
+  - hyposmia
+  - parosmia
+  - phantosmia
+  - SNOT-22
+
+# 表題の広めの用語や鼻科専門誌の記事も候補にし、取得後に鼻科との関連を確認。
+title_terms: [nasal, rhinolog*, olfact*, ethmoid*, sphenoid*, FESS, antrostomy, choanal, nosebleed*]
+journals: [Rhinology, Int Forum Allergy Rhinol, Am J Rhinol Allergy]
