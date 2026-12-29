@@ -38,6 +38,20 @@
     summary { cursor:pointer; padding:10px 0; font-size:14px; }
     details ul { font-size:15px; color:var(--muted); }
     .source { padding:9px 14px; background:#e5f4f0; border-radius:6px; white-space:nowrap; }
+    .stats { padding:18px 0; border-bottom:1px solid var(--rule); }
+    .stats p { margin:4px 0; font-size:13px; color:var(--muted); }
+    .stats b,.origin { color:var(--accent); }
+    .stats a { display:inline-block; padding:5px 0; font-size:14px; }
+    .section-title { font:700 20px/1.45 system-ui,sans-serif; margin:28px 0 2px; }
+    .hint { color:var(--muted); margin:6px 0 14px; font-size:14px; }
+    .refs { padding-bottom:14px; border-bottom:1px solid var(--rule); }
+    .refs details { border-top:1px solid var(--rule); padding:4px 0; }
+    .refs summary { font-size:16px; }
+    .refs ul { margin:0; padding:0; list-style:none; }
+    .refs li { margin:0; padding:12px 0; border-top:1px dotted var(--rule); }
+    .refs a { display:block; text-decoration:none; color:var(--ink); line-height:1.45; }
+    .refs a:hover { text-decoration:underline; }
+    .refs small { display:block; color:var(--muted); line-height:1.45; margin-top:5px; }
     .empty { margin:34px 0; }
     footer { padding:24px 0 40px; font-size:13px; color:var(--muted); }
     .archive { display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; margin:12px 0; }
@@ -66,16 +80,33 @@
         <h1>鼻・副鼻腔</h1>
         <time datetime="{{ issue }}">{{ issue.year }}年{{ issue.month }}月{{ issue.day }}日号</time>
       </div>
-      <div class="count"><b>{{ papers|length }}</b>本<span class="total">全{{ total }}本中</span></div>
+      <div class="count"><b>{{ total }}</b>本<span class="total">鼻科関連</span></div>
     </div>
   </header>
   <main class="width">
+    <section class="stats" aria-label="収集結果">
+      {% if stats %}
+      <div>全領域版から {{ shared }}本 ＋ <b>独自検索で {{ extra }}本追加</b></div>
+      <p>PubMed登録日 {{ stats.start }} 〜 {{ issue }} ｜ 検索結果 {{ stats.hits }}件</p>
+      {% if stats.hits > stats.retrieved %}
+      <p>うち書誌情報を取得した {{ stats.retrieved }}件を確認しました。</p>
+      {% endif %}
+      {% if groups %}<a href="#more">分野別の追加論文 {{ total - papers|length }}本へ ↓</a>{% endif %}
+      {% else %}
+      <div>全領域版から {{ shared }}本</div>
+      <p>今回はPubMedの独自検索を完了できず、全領域版の鼻科論文のみ掲載しています。</p>
+      {% endif %}
+    </section>
+    {% if papers %}
+    <h2 class="section-title">日本語要約付きの論文（{{ papers|length }}本）</h2>
+    {% endif %}
     {% for paper in papers %}
     {% set c = paper.get('classification') or {} %}
     {% set rec = c.get('recommendation', '') %}
     {% set why = c.get('why_important_for_ent', []) | select | list %}
-    <article>
+    <article data-pmid="{{ paper.get('pmid', '') }}">
       <div class="meta">
+        <span class="origin">{{ paper.origin }}</span>
         {% if rec in ('必読', '要約保存') %}
         <span class="rank{{ ' must' if rec == '必読' else '' }}">{{ rec }}</span>
         {% endif %}
@@ -104,9 +135,29 @@
         {% endif %}
       </div>
     </article>
-    {% else %}
-    <p class="empty">今週の全領域版に、鼻・副鼻腔に該当する論文はありませんでした。</p>
     {% endfor %}
+    {% if not total %}
+    <p class="empty">今週は新たに該当する論文はありませんでした。</p>
+    {% endif %}
+    {% if groups %}
+    <section class="refs" id="more">
+      <h2 class="section-title">分野別の追加論文（{{ total - papers|length }}本）</h2>
+      <p class="hint">上の要約に含まれない論文です。分野を選ぶとタイトルからPubMedを開けます。</p>
+      {% for topic, items in groups.items() %}
+      <details>
+        <summary>{{ topic }}（{{ items|length }}本）</summary>
+        <ul>
+          {% for item in items %}
+          <li data-pmid="{{ item.pmid }}">
+            <a lang="en" href="https://pubmed.ncbi.nlm.nih.gov/{{ item.pmid }}/" target="_blank" rel="noopener noreferrer">{{ item.title }} ↗</a>
+            <small>{{ item.journal }} · {{ item.pub_date }} · PMID {{ item.pmid }}</small>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+    </section>
+    {% endif %}
   </main>
   <footer class="width">
     <div class="row">
@@ -121,7 +172,10 @@
       {% endfor %}
     </div>
     {% endif %}
-    <p>全領域版からタイトル、AI分類、要約をもとに鼻科関連の論文を抽出しています。AIによる要約には誤りが含まれることがあります。詳細は原文をご確認ください。</p>
+    <p>全領域版（{{ general }}本）に加えて、掲載誌やIFを限定せずに鼻科関連の論文を探します。重複と直近5週間の掲載分を除き、独自検索の論文は臨床試験やレビューなどを優先して一部を要約します。AIによる要約には誤りが含まれることがあります。詳細は原文をご確認ください。</p>
+    {% if stats %}
+    <a href="{{ stats.url }}" target="_blank" rel="noopener noreferrer">この号の検索式をPubMedで開く ↗</a>
+    {% endif %}
   </footer>
 </body>
 </html>

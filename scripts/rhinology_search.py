@@ -2,21 +2,20 @@
 from __future__ import annotations
 
 import html
+import json
 import logging
 import os
 import re
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import unquote, urlencode
+from urllib.parse import unquote
 
 import requests
 import yaml
 
 from scripts.fetch_pubmed import EUTILS_BASE, _parse_article
-from scripts.llm_classify import classify_paper
 
 LOGGER = logging.getLogger(__name__)
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "rhinology.yaml"
@@ -59,8 +58,6 @@ def _request(endpoint: str, **params) -> bytes:
 
 
 def fetch_records(query: str, limit: int) -> tuple[list[dict], int]:
-    import json
-
     result = json.loads(_request("esearch", term=query, retmode="json", retmax=limit))["esearchresult"]
     if result.get("error") or result.get("errorlist", {}).get("fieldsnotfound"):
         raise ValueError("Invalid PubMed search")

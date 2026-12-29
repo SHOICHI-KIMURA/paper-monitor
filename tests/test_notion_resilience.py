@@ -50,7 +50,7 @@ class NotionSaveTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
-    @patch("main.publish_rhinology", return_value=("https://example.test/rhinology.html", 0))
+    @patch("main.publish_rhinology", return_value=("https://example.test/rhinology.html", 0, 0))
     @patch("main.notify_line")
     @patch("main.publish_digest", return_value="https://example.test/index.html")
     @patch("main.render_digest", return_value="digest.html")

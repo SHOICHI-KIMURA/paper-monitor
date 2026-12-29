@@ -20,7 +20,7 @@ NOSE = BASE + "rhinology.html?week=" + WEEK
 def record(title, rec="要約保存", **classification):
     return {
         "title": title, "journal": "Journal", "pub_date": WEEK,
-        "url": "https://doi.org/10.1002/example",
+        "url": "https://doi.org/10.1002/" + title.split()[0],
         "classification": {"recommendation": rec, **classification},
     }
 
@@ -60,7 +60,8 @@ class SelectionTests(unittest.TestCase):
 
 
 class PublishingTests(unittest.TestCase):
-    def test_renders_only_selected_papers_and_keeps_general_index(self):
+    @patch("scripts.rhinology.fetch_records", return_value=([], 0))
+    def test_renders_only_selected_papers_and_keeps_general_index(self, _fetch):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)
             (docs / "index.html").write_text("unchanged")
@@ -69,7 +70,7 @@ class PublishingTests(unittest.TestCase):
                 record("Hearing loss", "必読"),
                 record("Sinusitis & treatment", "必読", why_important_for_ent=["注目点"]),
             ]
-            self.assertEqual(publish_rhinology(papers, PAGE, GENERAL, docs), (NOSE, 2))
+            self.assertEqual(publish_rhinology(papers, PAGE, GENERAL, docs), (NOSE, 2, 0))
             self.assertEqual((docs / "index.html").read_text(), "unchanged")
             name = f"rhinology_{WEEK}.html"
             self.assertIn(name, (docs / "rhinology.html").read_text())
@@ -79,14 +80,15 @@ class PublishingTests(unittest.TestCase):
             self.assertIn("A &lt; B", page)
             self.assertIn("注目点", page)
             self.assertIn(f'href="{PAGE.name}"', page)
-            self.assertEqual(page.count("<article>"), 2)
+            self.assertEqual(page.count("<article "), 2)
 
-    def test_no_matches_replaces_last_week_without_losing_archive(self):
+    @patch("scripts.rhinology.fetch_records", return_value=([], 0))
+    def test_no_matches_replaces_last_week_without_losing_archive(self, _fetch):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)
             publish_rhinology([record("Nasal surgery")], PAGE, GENERAL, docs)
             following = Path("digest_2027-01-03.html")
-            _, count = publish_rhinology([record("Hearing loss")], following, GENERAL, docs)
+            _, count, _ = publish_rhinology([record("Hearing loss")], following, GENERAL, docs)
             self.assertEqual(count, 0)
             page = (docs / "rhinology_2027-01-03.html").read_text()
             self.assertIn("該当する論文はありません", page)
@@ -98,13 +100,13 @@ class PublishingTests(unittest.TestCase):
     @patch("scripts.line_messaging.requests.post")
     def test_single_message_with_two_links_and_general_top_three(self, post):
         papers = [record(t, "必読") for t in ("Hearing", "Sinusitis", "Airway", "Other")]
-        notify_line(GENERAL, papers, rhinology=(NOSE, 1))
+        notify_line(GENERAL, papers, rhinology=(NOSE, 1, 1))
         post.assert_called_once()
         messages = post.call_args.kwargs["json"]["messages"]
         self.assertEqual(len(messages), 1)
         text = messages[0]["text"]
         self.assertIn("今週のPaper Digest\n" + GENERAL, text)
-        self.assertIn("鼻・副鼻腔だけ読む（1本）\n" + NOSE, text)
+        self.assertIn("鼻・副鼻腔だけ読む（1本・独自検索で1本追加）\n" + NOSE, text)
         self.assertIn("全領域の必読論文\n- Hearing\n- Sinusitis\n- Airway", text)
         self.assertNotIn("Other", text)
 
